@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- Dependencies updated within their semver ranges (`cargo update`): ureq 3.4.2 -> 3.5.2 (ureq-proto 0.6 ->
+  0.7), rustls-webpki 0.103.16 -> 0.103.17, rustls-pki-types 1.15 -> 1.16, and smaller bumps; what
+  `cargo install --locked` builds. No RustSec advisory touched the dependencies before or after; the MSRV
+  stays 1.88. The manifest drops `homepage`, which repeated `repository` (Cargo 1.100 warns of it).
+
 ## [0.5.0] - 2026-11-08
 
 ### Added
