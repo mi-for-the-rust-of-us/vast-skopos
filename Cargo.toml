@@ -6,7 +6,6 @@ authors = ["Eric Jacopin"]
 description = "A lookout over your rented vast.ai boxes: status, cost, credit, and what the GPU is actually doing (over ssh). Not affiliated with vast.ai."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/mi-for-the-rust-of-us/vast-skopos"
-homepage = "https://github.com/mi-for-the-rust-of-us/vast-skopos"
 documentation = "https://docs.rs/vast-skopos"
 readme = "README.md"
 keywords = ["vast-ai", "gpu", "cloud", "monitoring", "cli"]
