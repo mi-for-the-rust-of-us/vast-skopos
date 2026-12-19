@@ -89,7 +89,66 @@ table and `vas offers`'s, `shown` ([market.rs](../src/market.rs)) and the `(was 
   once differed by $0.001, and what `--digits` changes), and [the skill](../skills/vas/SKILL.md), so an
   agent does not expect the offers file's `--digits` to reach `vas`.
 
-### 3. The candidates 0.5.0 did not take
+### 3. What `vas offers` sees, against the dashboard's search
+
+**What a rental showed (2026-12-19, five RTX 5090 boxes being rented).** The offers on the dashboard were
+not the offers `vas offers` listed, which [the 2026-12-05/06 post-mortem](dogfooding/2026-12-06-training-weekend-post-mortem.md#3-the-renting-jungle-as-lived)
+had already met ("offers `vas offers` returns do not show on the dashboard at all"). The dashboard's own
+search, copied from the browser's network panel, is the same public endpoint `vas` uses,
+`GET /api/v0/bundles/?q=<JSON>`, on `cloud.vast.ai` rather than `console.vast.ai`:
+
+```json
+{"cpu_arch": {"in": ["amd64", "arm64"]}, "gpu_name": {"in": ["RTX 5090"]},
+ "disk_space": {"gte": 50}, "allocated_storage": 50, "duration": {"gte": 604800},
+ "rentable": {"eq": true}, "verified": {"eq": true}, "cpu_ram": {"gte": 16384},
+ "inet_down": {"gte": 150}, "inet_up": {"gte": 150}, "direct_port_count": {"gte": 8},
+ "reliability2": {"gte": 0.98}, "num_gpus": {"in": [1]}, "type": "ask",
+ "cuda_max_good": {"gte": "13"}, "image_tag": {"eq": "vastai/pytorch:@vastai-automatic-tag"},
+ "order": [["dph_total", "asc"], ["total_flops", "asc"]],
+ "sort_option": {"0": ["dph_total", "asc"], "1": ["total_flops", "asc"]},
+ "limit": 64, "resource_type": "gpu"}
+```
+
+**Finding 1, measured: most of it is a filter `vas` already has.**
+`vas offers --gpu "RTX 5090" --num-gpus 1 --disk 50 --min-days 7 --verified --inet-up 150 --inet-down 150
+--reliability 0.98 --cuda 13` sends the same constraints, and `--disk 50` sends the same
+`allocated_storage`, so the price is the same: the 18 machines both answers held had identical `dph_total`.
+What `vas` cannot say yet: `cpu_ram` (16 GB), `direct_port_count` (8), `cpu_arch`, `image_tag` (the
+template), and a second sort key (`total_flops` after the price). `vas` also sends `type: "on-demand"` and
+`rented: false` where the dashboard sends `type: "ask"`; whether that changes the answer is not known.
+The dashboard's filters are strict (7 days, 0.98, 8 ports, 150 Mbit/s each way), so a `vas offers` without
+them shows many offers the dashboard hides.
+
+**Finding 2, to confirm: one search does not return the same machines twice.** The dashboard's query, sent
+twice two seconds apart, returned about 50 machines each time, **25 of them different**; the cheapest
+offer of one answer ($0.494/h) was missing from the next. The market does not turn over half its offers
+in two seconds, so each answer looks like a different subset of a larger pool. If it holds, "the dashboard
+does not show what `vas offers` shows" is mostly not about filters: both see a sample, and a different one
+at each look, which would also explain offers "gone by the time" the dashboard is reached. Further
+searches were refused (connection reset) after about ten in a few minutes, so the measure stopped there.
+
+**To confirm, after the rental and at a polite pace** (one search every 25 s, as `vas offers --watch`
+already keeps to): the dashboard's query five times, then once with a large `limit`. Recorded: machines
+per answer, their union, how many appear in every answer, how often each of the ten cheapest of the union
+was seen, and whether one large answer holds the union. The same for `vas offers`' own query.
+
+**The candidates, in order, all read-only:**
+
+- **If finding 2 holds, the pool rather than one look.** `vas offers --watch` already records each look
+  ([market.rs](../src/market.rs)); its table could show the union of the recent looks, with how many
+  looks saw each machine, so the cheapest offers stop depending on which sample one search drew.
+- **`vas offers --from-url '<URL>'`:** replay exactly a search copied from the dashboard (its `q`, whatever
+  filters and template were chosen), rather than a fixed `--dashboard` preset that would have to guess
+  the dashboard's defaults. `vas` re-checks every field it knows, as it does today, and says which ones
+  it sends unchecked (such as `image_tag`).
+- **The four missing filters as flags** (`--cpu-ram`, `--ports`, `--cpu-arch`, `--image`), so an offers
+  config file can hold the dashboard's search.
+
+This is the ground a later `vas rent` would stand on (the post-mortem's
+[section 4](dogfooding/2026-12-06-training-weekend-post-mortem.md#4-towards-automatic-renting)): an
+automatic rental is only as good as the offers it can see.
+
+### 4. The candidates 0.5.0 did not take
 
 From [the 0.4.0 roadmap](roadmap-v0.4.0.md#candidates-for-later), unchanged: `LIMIT W` as an early warning;
 a history of the boxes seen; a count of the offers a filter hid; and, still open from 0.2.0, a text
