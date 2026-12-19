@@ -271,6 +271,11 @@ pagination follow the official `vastai` CLI's source. An instance can show "open
 run ended, which is why the GPU reading comes from the box; the money line is there because a
 rental is a budget, and how long the credit lasts at the current burn is the number to watch.
 
+**No post-quantum key exchange, for now.** `console.vast.ai` speaks only TLS 1.2 (measured on
+2026-12-19), and the hybrid `X25519MLKEM768` key exchange needs TLS 1.3, so no client can use it
+against this API today; `vas` connects with classical ECDHE, as the official CLI does.
+See [the FAQ](docs/FAQ.md#is-the-connection-to-vastai-post-quantum) for the measurement.
+
 ## Feature Flags
 
 | Feature | Default | Description |

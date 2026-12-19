@@ -10,8 +10,22 @@ All notable changes to this project are documented here. The format is based on
 
 - Dependencies updated within their semver ranges (`cargo update`): ureq 3.4.2 -> 3.5.2 (ureq-proto 0.6 ->
   0.7), rustls-webpki 0.103.16 -> 0.103.17, rustls-pki-types 1.15 -> 1.16, and smaller bumps; what
-  `cargo install --locked` builds. No RustSec advisory touched the dependencies before or after; the MSRV
-  stays 1.88. The manifest drops `homepage`, which repeated `repository` (Cargo 1.100 warns of it).
+  `cargo install --locked` builds. The MSRV stays 1.88. The manifest drops `homepage`, which repeated
+  `repository` (Cargo 1.100 warns of it).
+
+### Security
+
+- `serde_json` 1.0.154 -> 1.0.157, and `Cargo.toml` now requires at least 1.0.157: the first release clear
+  of RUSTSEC-2026-0649 and RUSTSEC-2026-0650 (stack overflow on deeply nested input) and RUSTSEC-2026-0659.
+  `serde`, `serde_core` and `serde_derive` 1.0.229, which were yanked, move to 1.0.230, and `cookie` 0.18.2
+  -> 0.18.4 clears RUSTSEC-2026-0594 from the lockfile (`ureq` does not enable its cookie support here, so
+  that crate was never built). `cargo audit` and `cargo deny check` are clean again.
+
+### Documentation
+
+- The README and the FAQ say why the connection to vast.ai cannot be post-quantum: `console.vast.ai` speaks
+  only TLS 1.2 (measured 2026-12-19 with `curl` and with `rustls` offering `X25519MLKEM768` first), and the
+  hybrid key exchange needs TLS 1.3.
 
 ## [0.5.0] - 2026-11-08
 

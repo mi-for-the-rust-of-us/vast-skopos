@@ -16,7 +16,8 @@ exclude = [".github/", "deny.toml", "docs/dogfooding/", "docs/audits/"]
 
 [dependencies]
 thiserror = "2"
-serde_json = "1"
+# 1.0.157 is the first release clear of RUSTSEC-2026-0649, -0650 and -0659.
+serde_json = "1.0.157"
 # HTTPS client for the vast.ai API: blocking, small, rustls by default.
 ureq = { version = "3", features = ["json"] }
 

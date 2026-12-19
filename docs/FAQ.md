@@ -62,6 +62,21 @@ lands in your shell history. `vas offers` needs no key at all.
 If you can, a read-only key: on vast.ai, User Read and Instances Read, nothing else. `vas` reads the
 instance list and your credit and nothing more.
 
+### Is the connection to vast.ai post-quantum?
+
+No, and no client can make it so today: `console.vast.ai` speaks only TLS 1.2, and the hybrid
+post-quantum key exchange (`X25519MLKEM768`) exists only in TLS 1.3. Measured on 2026-12-19:
+
+- `curl --tlsv1.3 --tls-max 1.3 https://console.vast.ai/` fails the handshake, while the same request
+  with TLS 1.2 gets its answer;
+- a `rustls` client offering `X25519MLKEM768` first (the `aws-lc-rs` provider) ends on TLS 1.2 with the
+  classical `secp256r1` curve, and so does one with `ring`, the provider `vas` uses through `ureq`.
+
+So the key and the answers travel under classical ECDHE, as they do for the official CLI. Once
+vast.ai's API accepts TLS 1.3, this is worth revisiting. `vas --ssh` is a separate
+path: it runs your system `ssh`, and OpenSSH 9.0 or newer already negotiates a post-quantum hybrid
+with a server that offers one.
+
 ### I saved the key on Windows and `vas` says it found none
 
 Two usual causes:
