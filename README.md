@@ -11,7 +11,9 @@
 **σκοπός** — *Your rented vast.ai boxes, watched.* **Not affiliated with vast.ai:** an independent,
 read-only tool that reads the vast.ai API with your own key, and your boxes over your own `ssh`.
 
-> 🆕 **What's new in `0.5.0`:** `vas -h` fits on one screen and `vas --help` ends with examples, how to read the table, the exit codes and the environment; `vas --skill` prints a skill that teaches an AI agent to use `vas`; and this README is a third of its length, its reference now [a page of its own](docs/reference.md). Every release, and what each rental taught it, is in [`CHANGELOG.md`](CHANGELOG.md) and the [dogfooding reports](#documentation).
+> 🆕 **What's new in `0.5.1`:** `serde_json` 1.0.157 clears three RustSec advisories (two of them a stack overflow on deeply nested JSON), the yanked `serde` 1.0.229 is gone from the lockfile that `cargo install --locked` builds, and the README and [FAQ](docs/FAQ.md#is-the-connection-to-vastai-post-quantum) say why the connection to vast.ai cannot be post-quantum yet: its API speaks only TLS 1.2.
+>
+> 🚀 **What's new in `0.5.0`:** `vas -h` fits on one screen and `vas --help` ends with examples, how to read the table, the exit codes and the environment; `vas --skill` prints a skill that teaches an AI agent to use `vas`; and this README is a third of its length, its reference now [a page of its own](docs/reference.md). Every release, and what each rental taught it, is in [`CHANGELOG.md`](CHANGELOG.md) and the [dogfooding reports](#documentation).
 
 ## Table of Contents
 

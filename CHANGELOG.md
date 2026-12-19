@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-19
+
 ### Changed
 
 - Dependencies updated within their semver ranges (`cargo update`): ureq 3.4.2 -> 3.5.2 (ureq-proto 0.6 ->

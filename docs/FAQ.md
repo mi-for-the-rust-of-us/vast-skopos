@@ -1,7 +1,7 @@
 # Frequently asked questions
 
 **Not affiliated with vast.ai.** `vas` is an independent, read-only tool. Everything here was observed
-on real rentals or read from the code; where something is a guess, it says so. It describes **0.5.0**:
+on real rentals or read from the code; where something is a guess, it says so. It describes **0.5.1**:
 0.4.0 has no short `-h`, no examples or exit codes in `--help`, and no `--skill`; 0.3.0 has no `DIRECT` or direct route, no `450W<575` or `100%?` marks, no `--instance` or `--log-wait`, and
 does not repair a `--log` path that Git Bash rewrote; 0.2.0 has no status line under the table, no `UNREACHABLE`, no `--grep` or `--until`, no
 `--exclude-deverified`, `--host`, `--machine` or `--wide` on `vas offers`; 0.1.0
