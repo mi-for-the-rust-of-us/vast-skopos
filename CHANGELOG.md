@@ -17,8 +17,14 @@ All notable changes to this project are documented here. The format is based on
 
 ### Security
 
-- `serde_json` 1.0.154 -> 1.0.157, and `Cargo.toml` now requires at least 1.0.157: the first release clear
-  of RUSTSEC-2026-0649 and RUSTSEC-2026-0650 (stack overflow on deeply nested input) and RUSTSEC-2026-0659.
+- `serde_json` 1.0.154 -> 1.0.157, and `Cargo.toml` now requires at least 1.0.157, the first release clear
+  of all three: RUSTSEC-2026-0649 (a `RawValue` deserialized from a `Map` skips JSON validation),
+  RUSTSEC-2026-0650 (a crafted `RawValue` key overflows the stack while parsing a `Value`) and
+  RUSTSEC-2026-0659 (undefined behaviour when deserializing a map with `bool` keys). None is reachable from
+  `vas` itself: the first two live behind `serde_json`'s `raw_value` feature, which its graph does not
+  enable, and it parses the API's answers into `Value` only. But Cargo unifies features, so a program using
+  the library with `raw_value` enabled would parse vast.ai's JSON on the affected path, and only the
+  requirement reaches that program.
   `serde`, `serde_core` and `serde_derive` 1.0.229, which were yanked, move to 1.0.230, and `cookie` 0.18.2
   -> 0.18.4 clears RUSTSEC-2026-0594 from the lockfile (`ureq` does not enable its cookie support here, so
   that crate was never built). `cargo audit` and `cargo deny check` are clean again.
